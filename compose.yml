@@ -1,0 +1,10 @@
+services:
+  asterisk:
+    image: andrius/asterisk:stable
+    container_name: asterisk
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./config/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./config/rtp.conf:/etc/asterisk/rtp.conf:ro
